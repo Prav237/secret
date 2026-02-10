@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: #faf3f3;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 200, 200, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(199, 63, 107, 0.1);
+            position: relative;
+            border: 1px solid rgba(216, 27, 96, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        h1 {
+            color: #b22e5e;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d81b60, transparent);
+        }
+        
+        .subtitle {
+            color: #880e4f;
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        
+        .question-container {
+            margin: 50px 0;
+            padding: 40px 0;
+            position: relative;
+        }
+        
+        .question {
+            font-size: 1.8rem;
+            color: #c2185b;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+        
+        .question:before, .question:after {
+            content: "❤";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: #d81b60;
+            opacity: 0.6;
+        }
+        
+        .question:before {
+            left: -10px;
+        }
+        
+        .question:after {
+            right: -10px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            position: relative;
+            min-height: 80px;
+        }
+        
+        .valentine-button {
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 10;
+            min-width: 160px;
+        }
+        
+        #yesBtn {
+            background-color: #c2185b;
+            color: white;
+            border: 1px solid #a0154c;
+            box-shadow: 0 4px 15px rgba(194, 24, 91, 0.2);
+        }
+        
+        #yesBtn:hover {
+            background-color: #ad1457;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(194, 24, 91, 0.3);
+        }
+        
+        #noBtn {
+            background-color: #f8bbd9;
+            color: #880e4f;
+            border: 1px solid #f48fb1;
+            position: absolute;
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 10px rgba(136, 14, 79, 0.1);
+        }
+        
+        #noBtn:hover {
+            background-color: #f48fb1;
+        }
+        
+        .message {
+            display: none;
+            font-size: 1.8rem;
+            color: #c2185b;
+            margin-top: 50px;
+            padding: 30px;
+            background-color: rgba(248, 187, 217, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(216, 27, 96, 0.1);
+            font-weight: 300;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            margin-top: 50px;
+            color: #880e4f;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(216, 27, 96, 0.1);
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+        
+        /* Hearts and butterflies */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .heart {
+            color: #ff4081;
+            font-size: 1.5rem;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .butterfly {
+            color: #d81b60;
+            font-size: 2rem;
+            animation: floatButterfly 8s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1); 
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg) scale(1.1); 
+            }
+        }
+        
+        @keyframes floatButterfly {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg); 
+            }
+            25% { 
+                transform: translate(20px, -20px) rotate(5deg); 
+            }
+            50% { 
+                transform: translate(0, -30px) rotate(0deg); 
+            }
+            75% { 
+                transform: translate(-20px, -15px) rotate(-5deg); 
+            }
+        }
+        
+        .click-counter {
+            font-size: 1rem;
+            color: #c2185b;
+            margin-top: 20px;
+            height: 24px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .question { font-size: 1.5rem; }
+            .valentine-button { 
+                font-size: 1rem; 
+                padding: 14px 30px;
+                min-width: 140px;
+            }
+            .buttons-container { 
+                gap: 20px; 
+                flex-direction: column;
+                align-items: center;
+            }
+            #noBtn {
+                position: relative;
+            }
+            .message { font-size: 1.5rem; padding: 25px; }
+            .container { padding: 40px 25px; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 1.1rem; }
+            .question { font-size: 1.3rem; }
+            .valentine-button { 
+                font-size: 0.9rem; 
+                padding: 12px 25px;
+                min-width: 130px;
+            }
+            .message { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        <p class="subtitle">For Preetika ❤️</p>
+        
+        <div class="question-container">
+            <div class="question" id="question">Will you be my Valentine?</div>
+            
+            <div class="buttons-container" id="buttonsContainer">
+                <button class="valentine-button" id="yesBtn">Yes</button>
+                <button class="valentine-button" id="noBtn">No</button>
+            </div>
+            
+            <div class="click-counter" id="clickCounter"></div>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="footer">
+            Made with love
+        </div>
+    </div>
+
+    <script>
+        // Track the number of times YES has been clicked
+        let yesClickCount = 0;
+        const maxClicks = 3;
+        
+        // Create floating hearts and butterflies
+        function createFloatingElements() {
+            const elements = ['heart', 'butterfly'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const element = document.createElement('div');
+                    const type = elements[Math.floor(Math.random() * elements.length)];
+                    
+                    element.classList.add('floating-element', type);
+                    
+                    if (type === 'heart') {
+                        element.innerHTML = '❤';
+                    } else {
+                        element.innerHTML = '🦋';
+                    }
+                    
+                    element.style.left = `${Math.random() * 100}%`;
+                    element.style.top = `${Math.random() * 100}%`;
+                    element.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+                    element.style.animationDelay = `${Math.random() * 5}s`;
+                    element.style.opacity = `${Math.random() * 0.4 + 0.3}`;
+                    
+                    document.body.appendChild(element);
+                }, i * 300);
+            }
+        }
+        
+        // Make the "No" button move around
+        function setupNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            
+            noBtn.addEventListener('mouseover', function() {
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+            
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton();
+                updateClickCounter("Please consider clicking 'Yes'");
+            });
+            
+            function moveNoButton() {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const maxX = containerRect.width - noBtn.offsetWidth - 10;
+                const maxY = containerRect.height - noBtn.offsetHeight - 10;
+                
+                const safeMaxX = Math.max(0, maxX);
+                const safeMaxY = Math.max(0, maxY);
+                
+                const randomX = Math.floor(Math.random() * safeMaxX);
+                const randomY = Math.floor(Math.random() * safeMaxY);
+                
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+            }
+        }
+        
+        // Update the click counter display
+        function updateClickCounter(text) {
+            const clickCounter = document.getElementById('clickCounter');
+            clickCounter.textContent = text;
+            
+            setTimeout(() => {
+                clickCounter.textContent = '';
+            }, 3000);
+        }
+        
+        // Set up the "Yes" button
+        function setupYesButton() {
+            const yesBtn = document.getElementById('yesBtn');
+            const question = document.getElementById('question');
+            const message = document.getElementById('message');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            
+            yesBtn.addEventListener('click', function() {
+                yesClickCount++;
+                
+                switch(yesClickCount) {
+                    case 1:
+                        question.innerHTML = "Really??";
+                        yesBtn.innerHTML = "Yes, really";
+                        updateClickCounter("One more time, please");
+                        break;
+                        
+                    case 2:
+                        question.innerHTML = "Are you suree??";
+                        yesBtn.innerHTML = "Absolutely sure";
+                        updateClickCounter("Final confirmation");
+                        break;
+                        
+                    case 3:
+                        question.style.opacity = '0';
+                        setTimeout(() => {
+                            question.style.display = 'none';
+                        }, 500);
+                        
+                        buttonsContainer.style.opacity = '0';
+                        setTimeout(() => {
+                            buttonsContainer.style.display = 'none';
+                        }, 500);
+                        
+                        message.innerHTML = "I love youuu so much and I want to spend every moment of my life with you my baby ❤️";
+                        message.style.display = 'block';
+                        
+                        // Create more floating elements for celebration
+                        for (let i = 0; i < 15; i++) {
+                            setTimeout(() => {
+                                const heart = document.createElement('div');
+                                heart.classList.add('floating-element', 'heart');
+                                heart.innerHTML = '❤️';
+                                heart.style.left = `${Math.random() * 100}%`;
+                                heart.style.top = `${Math.random() * 100}%`;
+                                heart.style.fontSize = `${Math.random() * 2.5 + 2}rem`;
+                                heart.style.opacity = '0.9';
+                                document.body.appendChild(heart);
+                            }, i * 150);
+                        }
+                        
+                        break;
+                }
+                
+                // Add subtle animation to button
+                yesBtn.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    yesBtn.style.transform = 'scale(1)';
+                }, 200);
+            });
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingElements();
+            setupNoButton();
+            setupYesButton();
+        });
+    </script>
+</body>
+</html>
